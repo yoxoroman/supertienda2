@@ -31,3 +31,4 @@ El archivo `.env` está en `.gitignore` (no se sube a Git). En Render/Neon no se
 - `personas/` Clientes y Vendedores · `inventario/` Productos · `procedimientos/` Ventas, Detalles y PDF
 - `publico/` Comentarios, personalización del tema y páginas públicas · `docs/` documentos del caso
 # supertienda2
+# supertienda2
