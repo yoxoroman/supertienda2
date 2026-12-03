@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/x-icon" href="{% static 'img/tienda.png' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{{ tema.nombre_tienda }}{% endblock %}</title>
+  <style>:root { --p: {{ tema.color_primario }}; --s: {{ tema.color_secundario }}; }</style>
+  <link rel="stylesheet" href="{% static 'publico/css/estilos.css' %}">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-interior">
+      <img src="{% static 'img/tienda.png' %}" alt="Logo de Mi Tienda" width="75">
+      <a class="marca" href="{% url 'inicio' %}">{{ tema.nombre_tienda }}</a>
+      <nav class="menu" aria-label="Principal">
+        <a class="btn {% if request.resolver_match.url_name == 'inicio' %}activo{% endif %}" href="{% url 'inicio' %}">Inicio</a>
+        <a class="btn {% if request.resolver_match.url_name == 'catalogo' %}activo{% endif %}" href="{% url 'catalogo' %}">Catálogo</a>
+        <a class="btn {% if request.resolver_match.url_name == 'comentarios' %}activo{% endif %}" href="{% url 'comentarios' %}">Comentarios</a>
+        <a class="btn {% if request.resolver_match.url_name == 'comentario_nuevo' %}activo{% endif %}" href="{% url 'comentario_nuevo' %}">Enviar comentario</a>
+        <a class="btn btn-admin" href="{% url 'admin:index' %}">Sitio administrativo</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% for m in messages %}<div class="msg" role="status">{{ m }}</div>{% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">{{ tema.nombre_tienda }}{% if tema.telefono_tienda %} · Tel. {{ tema.telefono_tienda }}{% endif %}</footer>
+</body>
+</html>
